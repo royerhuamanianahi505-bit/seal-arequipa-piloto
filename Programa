@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEAL Digital - Piloto Plataforma de Trámites</title>
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Montserrat', Arial, sans-serif;
+      background: #f6f8fb;
+      margin: 0;
+      padding: 0;
+      color: #222;
+    }
+    .header {
+      background: #17325d;
+      color: #fff;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+    .header .logo {
+      display: flex;
+      align-items: center;
+      font-weight: bold;
+      font-size: 1.5em;
+      letter-spacing: 1px;
+    }
+    .header .logo-icon {
+      width: 38px;
+      height: 38px;
+      margin-right: 12px;
+    }
+    .nav {
+      display: flex;
+      gap: 32px;
+      font-size: 1.12em;
+    }
+    .nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: border-bottom 0.2s;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 4px;
+    }
+    .nav a.active, .nav a:hover {
+      border-bottom: 2px solid #38a1fe;
+    }
+    .header-icons {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .main-container {
+      padding: 0 32px;
+      margin-top: 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .main-title {
+      font-size: 2em;
+      font-weight: 700;
+      color: #17325d;
+      margin-bottom: 8px;
+    }
+    .main-desc {
+      font-size: 1.18em;
+      color: #363e4a;
+      margin-bottom: 30px;
+    }
+    .cards-row {
+      display: flex;
+      gap: 28px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: linear-gradient(135deg, #38a1fe 0%, #3ec6e0 100%);
+      border-radius: 18px;
+      box-shadow: 0 4px 12px #0e1a2b20;
+      padding: 34px 34px 28px 34px;
+      min-width: 225px;
+      text-align: center;
+      color: #fff;
+      font-weight: 500;
+      font-size: 1.2em;
+      cursor: pointer;
+      transition: transform 0.13s, box-shadow 0.13s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .card:hover {
+      box-shadow: 0 8px 24px #0e1a2b33;
+      transform: translateY(-2px) scale(1.03);
+    }
+    .card i {
+      font-size: 2em;
+    }
+    .toggle-row {
+      margin: 16px 0 18px 0;
+      display: flex;
+      gap: 16px;
+    }
+    .toggle-btn {
+      padding: 7px 22px;
+      border: 2px solid #38a1fe;
+      border-radius: 28px;
+      background: #fff;
+      color: #38a1fe;
+      font-weight: 600;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background 0.16s, color 0.16s;
+    }
+    .toggle-btn.active {
+      background: #38a1fe;
+      color: #fff;
+    }
+    /* Chat Widget */
+    .chat-widget {
+      position: fixed;
+      right: 32px;
+      bottom: 36px;
+      width: 320px;
+      background: #193969;
+      color: #fff;
+      border-radius: 16px 16px 16px 0;
+      box-shadow: 0 4px 18px #0002;
+      z-index: 100;
+      font-family: inherit;
+      padding: 0 0 16px 0;
+      animation: fadeIn 0.5s;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px);}
+      to { opacity: 1; transform: none;}
+    }
+    .chat-title-row {
+      display: flex;
+      align-items: center;
+      background: #25467b;
+      padding: 14px 20px;
+      border-radius: 16px 16px 0 0;
+    }
+    .chat-title {
+      font-weight: bold;
+      margin-left: 10px;
+      font-size: 1.1em;
+    }
+    .chat-msg {
+      padding: 18px 20px 2px 20px;
+      font-size: 1em;
+    }
+    .whatsapp-btn {
+      display: flex;
+      align-items: center;
+      background: #25d366;
+      color: #fff;
+      border-radius: 24px;
+      font-weight: 700;
+      margin: 12px 20px 10px 20px;
+      padding: 8px 18px;
+      text-decoration: none;
+      font-size: 1em;
+      gap: 10px;
+      transition: background 0.14s;
+    }
+    .whatsapp-btn:hover {
+      background: #1ebd5a;
+    }
+    .chat-options {
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .chat-opt-btn {
+      background: #25467b;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 0;
+      margin-top: 2px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background 0.13s;
+    }
+    .chat-opt-btn:hover {
+      background: #3968bb;
+    }
+    /* Responsive */
+    @media (max-width: 700px) {
+      .main-container { padding: 0 12px; }
+      .cards-row { flex-direction: column; gap: 18px; }
+      .chat-widget { right: 6px; width: 98vw; }
+    }
+  </style>
+  <script src="https://kit.fontawesome.com/471b7c5c04.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">
+      <img class="logo-icon" src="https://cdn-icons-png.flaticon.com/512/3208/3208707.png" alt="SEAL Logo">
+      SEAL <span style="font-size: 0.6em; margin-left: 8px; color: #38a1fe;">Digital Servicios</span>
+    </div>
+    <nav class="nav">
+      <a href="#" class="active">Inicio</a>
+      <a href="#">Imieia</a>
+      <a href="#">Servicios</a>
+      <a href="#">Ayuda</a>
+    </nav>
+    <div class="header-icons">
+      <i class="fas fa-th"></i>
+      <i class="fas fa-bell"></i>
+      <i class="fas fa-user-circle"></i>
+    </div>
+  </div>
+
+  <div class="main-container">
+    <div class="main-title">Bienvenido a SEAL en Línea.</div>
+    <div class="main-desc">Tu gestión digital, más fácil y rápida.</div>
+    <div class="cards-row">
+      <div class="card" onclick="showSection('tramites')">
+        <i class="fas fa-user"></i>
+        Mis Trámites
+      </div>
+      <div class="card" onclick="showSection('consultas')">
+        <i class="fas fa-clipboard-check"></i>
+        Consultas y Reclamos
+      </div>
+      <div class="card" onclick="showSection('pagos')">
+        <i class="fas fa-history"></i>
+        Historial de Pagos
+      </div>
+    </div>
+    <div class="toggle-row">
+      <button class="toggle-btn active" id="deskBtn" onclick="toggleDevice('desktop')">Deskiop</button>
+      <button class="toggle-btn" id="mobBtn" onclick="toggleDevice('mobile')">Mobile</button>
+    </div>
+    <div id="section-content" style="width:100%; margin-top: 14px;"></div>
+  </div>
+
+  <div class="chat-widget">
+    <div class="chat-title-row">
+      <i class="fas fa-user-circle" style="font-size:1.6em;"></i>
+      <span class="chat-title">SELINA</span>
+    </div>
+    <div class="chat-msg">
+      ¡Hola! Soy SELINA, tu asistente virtual. ¿En qué puedo ayudarte hoy?
+    </div>
+    <a class="whatsapp-btn" href="https://wa.me/" target="_blank">
+      <i class="fab fa-whatsapp"></i>
+      Chatea con nosotros por WhatsApp
+    </a>
+    <div class="chat-options">
+      <button class="chat-opt-btn" onclick="showSection('estado')">Estado de Trámite</button>
+      <button class="chat-opt-btn" onclick="showSection('generar-factura')">Generar Factura</button>
+      <button class="chat-opt-btn" onclick="showSection('gestionar-factura')">Gestionar Factura</button>
+      <button class="chat-opt-btn" onclick="showSection('agendar-cita')">Agendar Cita</button>
+    </div>
+  </div>
+
+  <script>
+    function toggleDevice(device) {
+      document.getElementById('deskBtn').classList.toggle('active', device === 'desktop');
+      document.getElementById('mobBtn').classList.toggle('active', device === 'mobile');
+    }
+    function showSection(section) {
+      let content = '';
+      switch(section) {
+        case 'tramites':
+          content = `
+            <h3>Registrar Nuevo Trámite</h3>
+            <form onsubmit="event.preventDefault(); alert('Trámite registrado!');">
+              <label>Tipo de Trámite: <input required></label><br><br>
+              <label>Descripción: <br><textarea required rows="3" style="width: 90%"></textarea></label><br><br>
+              <label>Documento: <input type="file"></label><br><br>
+              <button type="submit" style="background:#38a1fe;border:none;color:#fff;padding:10px 22px;border-radius:6px;font-weight:600;">Registrar</button>
+            </form>
+            <hr style="margin:24px 0;">
+            <h3>Mis Trámites Registrados</h3>
+            <ul>
+              <li>Trámite N° 2024-001 | Estado: En Proceso | <a href="#">Ver Detalle</a></li>
+              <li>Trámite N° 2024-002 | Estado: Finalizado | <a href="#">Ver Detalle</a></li>
+            </ul>
+          `;
+          break;
+        case 'consultas':
+          content = `
+            <h3>Consultas y Reclamos</h3>
+            <form onsubmit="event.preventDefault(); alert('Consulta/Reclamo enviado!');">
+              <label>Asunto: <input required></label><br><br>
+              <label>Detalle: <br><textarea required rows="3" style="width: 90%"></textarea></label><br><br>
+              <button type="submit" style="background:#38a1fe;border:none;color:#fff;padding:10px 22px;border-radius:6px;font-weight:600;">Enviar</button>
+            </form>
+          `;
+          break;
+        case 'pagos':
+          content = `
+            <h3>Historial de Pagos</h3>
+            <table border="0" cellpadding="8" style="width:90%;margin-top:10px;">
+              <tr style="background:#e6f3fe">
+                <th>Fecha</th><th>Monto</th><th>Comprobante</th>
+              </tr>
+              <tr>
+                <td>2024-09-01</td><td>S/ 150.00</td><td><a href="#">Ver</a></td>
+              </tr>
+              <tr>
+                <td>2024-06-15</td><td>S/ 120.00</td><td><a href="#">Ver</a></td>
+              </tr>
+            </table>
+          `;
+          break;
+        case 'estado':
+          content = `<h3>Consultar Estado de Trámite</h3>
+            <form onsubmit="event.preventDefault(); alert('Estado: En Proceso');">
+              <label>N° de Trámite: <input required></label>
+              <button type="submit" style="margin-left:12px;background:#38a1fe;border:none;color:#fff;padding:7px 20px;border-radius:6px;font-weight:600;">Consultar</button>
+            </form>
+          `;
+          break;
+        case 'generar-factura':
+          content = `<h3>Generar Factura</h3>
+            <form onsubmit="event.preventDefault(); alert('Factura generada!');">
+              <label>Monto: <input required></label><br><br>
+              <label>Concepto: <input required></label><br><br>
+              <button type="submit" style="background:#38a1fe;border:none;color:#fff;padding:10px 22px;border-radius:6px;font-weight:600;">Generar</button>
+            </form>
+          `;
+          break;
+        case 'gestionar-factura':
+          content = `<h3>Gestionar Factura</h3>
+            <ul>
+              <li>Factura N° 001 | Estado: Pagada | <a href="#">Ver</a></li>
+              <li>Factura N° 002 | Estado: Pendiente | <a href="#">Pagar</a></li>
+            </ul>
+          `;
+          break;
+        case 'agendar-cita':
+          content = `<h3>Agendar Cita</h3>
+            <form onsubmit="event.preventDefault(); alert('Cita agendada!');">
+              <label>Fecha: <input type="date" required></label><br><br>
+              <label>Hora: <input type="time" required></label><br><br>
+              <button type="submit" style="background:#38a1fe;border:none;color:#fff;padding:10px 22px;border-radius:6px;font-weight:600;">Agendar</button>
+            </form>
+          `;
+          break;
+      }
+      document.getElementById('section-content').innerHTML = content;
+      window.scrollTo(0, 0);
+    }
+  </script>
+</body>
+</html>
